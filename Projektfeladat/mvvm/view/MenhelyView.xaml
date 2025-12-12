@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Projektfeladat.mvvm.view.MenhelyView"
+             Title="MenhelyView" Shell.NavBarIsVisible="False">
+    <Grid RowDefinitions=".1*,.6*,.1*,.1*,.1*" BackgroundColor="#F7F6D3">
+        <Border BackgroundColor="#B8DB80">
+            <Label Text="Nyugatimormota Menhely" FontSize="30" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+        </Border>
+        <CollectionView Grid.Row="1"  ItemsSource="{Binding Jegyzetek}" SelectionMode="Single" SelectedItem="{Binding AktualisJegyzet}" EmptyView="Nincsenek Befogadható állatok!">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="5" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 5,5,5,5" Margin="5" Padding="5" WidthRequest="200" HeightRequest="200" Background="#FFE4EF">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding hely}"/>
+                            <Image Source="{Binding Kep}"/>
+                            <Label Text="{Binding Nev}" />
+                            <Label Text="{Binding Leiras}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <HorizontalStackLayout Grid.Row="3" HorizontalOptions="Center">
+            <Button x:Name="buttonUj" Text="Új állat felvétel" WidthRequest="150" Margin="5" FontSize="14" Clicked="buttonUj_Clicked" Background="#F39EB6" TextColor="Black"/>
+            <Button x:Name="buttonModosit" Text="Módosítás" WidthRequest="150" Margin="5" FontSize="14" Clicked="buttonModosit_Clicked" Background="#F39EB6" TextColor="Black"  />
+            <Button x:Name="buttonTorol" Text="Adat Törlés" WidthRequest="150" Margin="5" FontSize="14" Command="{Binding DeleteCommand}" Background="#F39EB6" TextColor="Black" />
+        </HorizontalStackLayout>
+
+    </Grid>
+</ContentPage>
